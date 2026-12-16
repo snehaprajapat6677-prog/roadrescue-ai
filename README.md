@@ -91,7 +91,7 @@ roadrescue-ai/
 
 ## 🧪 Testing status
 
-This repository has been reviewed at source-code level. **Real-device and end-to-end testing has not yet been recorded in this repository.** Do not interpret the presence of a feature as proof that it has been tested in every browser or location.
+This repository has passed a source-level review and a JavaScript syntax check (`node --check`). The HTML-to-JavaScript element ID references were checked, with no missing or duplicate IDs found in the reviewed source. **Full browser, real-device, geolocation-permission, map-tile and live Overpass end-to-end testing has not yet been completed.** Do not interpret the presence of a feature as proof that it has been tested in every browser or location. See [TESTING_REPORT.md](TESTING_REPORT.md) for the current audit.
 
 Before a public demo or hackathon submission, test at minimum:
 - Emergency call links on a phone (without placing unintended calls).
