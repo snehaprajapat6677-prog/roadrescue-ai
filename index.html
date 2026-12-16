@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>RoadRescue AI | Emergency Care</title>
+  <meta name="description" content="Emergency calls, a golden-hour timer, a first-aid checklist and nearby hospitals for road crash victims.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="mark" aria-hidden="true">+</span>RoadRescue AI</div>
+    <span class="tag">Emergency Care</span>
+  </header>
+
+  <main class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="eyebrow">Road crash? Call for help now.</p>
+      <h1 id="hero-title">One tap to 112. Then share where you are.</h1>
+      <p class="hero-sub">Made for the first person on the scene: a driver, a passenger or a bystander.</p>
+      <a class="btn btn-sos" href="tel:112">Call 112 · Emergency</a>
+    </section>
+
+    <div class="bento">
+      <article class="card calls">
+        <span class="idx">01</span>
+        <h2>Emergency calls</h2>
+        <div class="calls-grid">
+          <a class="btn btn-red" href="tel:112">112<small>Emergency</small></a>
+          <a class="btn btn-red" href="tel:108">108<small>Ambulance</small></a>
+          <a class="btn btn-red" href="tel:100">100<small>Police (where available)</small></a>
+          <a class="btn btn-ghost" href="tel:1033">1033<small>Highway help (where available)</small></a>
+        </div>
+        <p class="muted">108 and 1033 work in many areas only. If unsure, dial 112.</p>
+      </article>
+
+      <article class="card share">
+        <span class="idx">02</span>
+        <h2>Share my situation</h2>
+        <label>People hurt
+          <input id="injured" type="number" min="0" max="99" inputmode="numeric" placeholder="e.g. 2">
+        </label>
+        <label>Nearest landmark
+          <input id="landmark" type="text" maxlength="80" placeholder="e.g. Km 42, near the bridge">
+        </label>
+        <div class="row">
+          <button class="btn btn-navy" id="locateBtn" type="button">Get my location</button>
+        </div>
+        <fieldset class="coordinates">
+          <legend>Or enter coordinates</legend>
+          <div class="coordinate-fields">
+            <label for="latitude">Latitude
+              <input id="latitude" type="number" min="-90" max="90" step="any" inputmode="decimal" autocomplete="off" placeholder="e.g. 13.0827">
+            </label>
+            <label for="longitude">Longitude
+              <input id="longitude" type="number" min="-180" max="180" step="any" inputmode="decimal" autocomplete="off" placeholder="e.g. 80.2707">
+            </label>
+          </div>
+          <button class="btn btn-ghost" id="setLocationBtn" type="button">Set location</button>
+        </fieldset>
+        <p class="muted" id="locStatus" role="status" aria-live="polite">Location not shared yet.</p>
+        <pre class="preview" id="preview" aria-label="Message preview"></pre>
+        <div class="row">
+          <button class="btn btn-navy" id="shareBtn" type="button">Share message</button>
+          <a class="btn btn-ghost" id="waBtn" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </article>
+
+      <article class="card map-card">
+        <span class="idx">03</span>
+        <div class="map-head">
+          <h2>Nearby hospitals</h2>
+          <button class="btn btn-navy" id="findBtn" type="button">Find near me</button>
+        </div>
+        <p class="muted" id="mapStatus" role="status" aria-live="polite">Get your location, or tap the map to set a point.</p>
+        <div id="map" role="region" aria-label="Interactive map of nearby hospitals"></div>
+        <ul class="list" id="hospitalList"></ul>
+      </article>
+
+      <article class="card timer">
+        <span class="idx">04</span>
+        <h2>Golden hour timer</h2>
+        <p class="big" id="clock" aria-live="off">00:00</p>
+        <div class="bar" aria-hidden="true"><span id="bar"></span></div>
+        <p class="muted">This timer tracks elapsed time; it is not a medical cutoff. Call 112 promptly and follow the operator's instructions.</p>
+        <div class="row">
+          <button class="btn btn-navy" id="timerBtn" type="button">Start timer</button>
+          <button class="btn btn-ghost" id="resetBtn" type="button">Reset</button>
+        </div>
+      </article>
+
+      <article class="card steps">
+        <span class="idx">05</span>
+        <h2>First-aid checklist</h2>
+        <ol class="checklist">
+          <li><label><input type="checkbox"> Check for danger. Switch on hazard lights if safe, and stay out of traffic.</label></li>
+          <li><label><input type="checkbox"> Call 112. Say where you are and how many people are hurt.</label></li>
+          <li><label><input type="checkbox"> Avoid moving an injured person unless there is immediate danger.</label></li>
+          <li><label><input type="checkbox"> For severe external bleeding, apply firm direct pressure with a clean dressing or cloth. Do not press on an embedded object.</label></li>
+          <li><label><input type="checkbox"> Keep the person warm and reassured. Do not give food or drink; follow the emergency operator's instructions.</label></li>
+        </ol>
+        <p class="muted">Basic guidance only. Call 112 and follow the operator's instructions.</p>
+      </article>
+
+      <article class="card stat">
+        <span class="idx">06</span>
+        <p class="num">112</p>
+        <p>India's nationwide emergency number for urgent help.</p>
+        <p class="muted">If a local ambulance or highway helpline does not connect, call 112.</p>
+      </article>
+    </div>
+
+    <footer>
+      RoadRescue AI supports emergency services; it does not replace them. Hospital data from OpenStreetMap may be incomplete.
+    </footer>
+  </main>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
